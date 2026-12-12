@@ -1,0 +1,68 @@
+{
+  "id": "d002",
+  "title": "2019 · Does the repeated-eight pattern recur?",
+  "evidence": "evidence/2019.csv",
+  "question": "Use the 2019 CSV to reconcile the HHS chart and compare a $1 billion cutoff with a repeated-eight test. For summary rows only, sum cells, amount_cents and both_ids_cents. Count nonblank chart_cents equal to both_ids_cents. Candidate rows are already included in those totals.",
+  "method": "Use integer cents. On candidate rows only, count and sum amounts strictly above 100000000000. For each candidate divide amount_cents by U = 88888888888, giving integer quotient q and remainder r. Count a pattern if q equals claim_lines and r is zero, or q is smaller than claim_lines and 1000 × r < U. Count pattern matches at or below the cutoff as missed.",
+  "sources": [
+    {
+      "label": "HHS data definitions",
+      "url": "https://opendata.hhs.gov/datasets/medicaid-provider-spending/",
+      "locator": "See the claim-line definitions, provider fields and suppression rules in Documentation."
+    },
+    {
+      "label": "HHS HCPCS Parquet",
+      "url": "https://stopendataprod.blob.core.windows.net/datasets/medicaid-provider-spending/2026-02-09/dataset/medicaid-provider-spending.parquet",
+      "locator": "Use CLAIM_FROM_MONTH in 2019. Sum TOTAL_PAID once for all cells and again where both provider fields are present. Keep single cells of at least $888,888,888.88 for the test.",
+      "sha256": "f646d426126638dd0177cb14a86bfe7d7e9ed6b081a3e1c270bfe5070fb3fb94"
+    },
+    {
+      "label": "HHS monthly chart data",
+      "url": "https://opendata.hhs.gov/data/examples/medicaid-provider-spending/2026-02-09/monthly-spending.json",
+      "locator": "Use month and totalPaid for 2019 where supplied. The chart spans October 2018 through September 2024.",
+      "sha256": "85a5c8b6cdd3ccec9f72c5cdaec702cbe7f8a92040048e0b511c38a0feca088c"
+    }
+  ],
+  "fields": [
+    {
+      "key": "cells",
+      "label": "All source cells",
+      "unit": "count"
+    },
+    {
+      "key": "raw_cents",
+      "label": "All reported amounts",
+      "unit": "cents"
+    },
+    {
+      "key": "both_ids_cents",
+      "label": "Amount with both provider IDs",
+      "unit": "cents"
+    },
+    {
+      "key": "chart_matches",
+      "label": "Chart months matching exactly",
+      "unit": "count"
+    },
+    {
+      "key": "large_cells",
+      "label": "Cells above $1 billion",
+      "unit": "count"
+    },
+    {
+      "key": "large_cents",
+      "label": "Sum above $1 billion",
+      "unit": "cents"
+    },
+    {
+      "key": "pattern_cells",
+      "label": "Cells matching the pattern",
+      "unit": "count"
+    },
+    {
+      "key": "missed_cells",
+      "label": "Pattern matches missed by cutoff",
+      "unit": "count"
+    }
+  ]
+}

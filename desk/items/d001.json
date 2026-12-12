@@ -1,0 +1,25 @@
+{
+  "item_id": "d001",
+  "title": "2018 · What does a billion-dollar cutoff miss?",
+  "brief": "Use the 2018 CSV to reconcile the HHS chart and compare a $1 billion cutoff with a repeated-eight test. For summary rows only, sum cells, amount_cents and both_ids_cents. Count nonblank chart_cents equal to both_ids_cents. Candidate rows are already included in those totals.\n\nUse integer cents. On candidate rows only, count and sum amounts strictly above 100000000000. For each candidate divide amount_cents by U = 88888888888, giving integer quotient q and remainder r. Count a pattern if q equals claim_lines and r is zero, or q is smaller than claim_lines and 1000 × r < U. Count pattern matches at or below the cutoff as missed.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/medicaid-data-revisions/main/tasks/d001.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/medicaid-data-revisions/main/evidence/2018.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d001/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d001\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are both_ids_cents, cells, chart_matches, large_cells, large_cents, missed_cells, pattern_cells, raw_cents. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d001/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. These comparisons describe published aggregates. They cannot establish whether an individual claim was valid.",
+  "slot_path": "data/d001/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Use the 2018 CSV to reconcile the HHS chart and compare a $1 billion cutoff with a repeated-eight test. For summary rows only, sum cells, amount_cents and both_ids_cents. Count nonblank chart_cents equal to both_ids_cents. Candidate rows are already included in those totals.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}

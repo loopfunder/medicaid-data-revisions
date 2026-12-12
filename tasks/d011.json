@@ -1,0 +1,58 @@
+{
+  "id": "d011",
+  "title": "T1020 · What changed between the two files?",
+  "evidence": "evidence/T1020.csv",
+  "question": "Compare T1020 in the February mirror and the HHS snapshot, both covering 2018–2024. Return both amount_cents totals. Calculate the signed difference for all rows, for rows missing the billing ID, for rows with both IDs and for rows with only the billing ID.",
+  "method": "Use integer cents and subtract mirror from hhs in each comparison. In each file no_billing_cents includes rows missing both IDs. Subtract no_billing_cents and both_ids_cents from amount_cents to get the billing-only amount. Check that the three group differences add up to the total difference.",
+  "sources": [
+    {
+      "label": "HHS data definitions",
+      "url": "https://opendata.hhs.gov/datasets/medicaid-provider-spending/",
+      "locator": "See the claim-line definitions, provider fields and suppression rules in Documentation."
+    },
+    {
+      "label": "February 14 mirror",
+      "url": "https://huggingface.co/datasets/cfahlgren1/medicaid-provider-spending/blob/3f714b63b822b11f836f3672244f5eea6ebc46bf/medicaid-provider-spending.parquet",
+      "locator": "Keep HCPCS_CODE = T1020 for all seven years. Use TOTAL_PAID and the two provider fields.",
+      "sha256": "a998e5ae11a391f1eb0d8464b3866a3ee7fe18aa13e56d411c50e72e3a0e35c7"
+    },
+    {
+      "label": "HHS HCPCS Parquet",
+      "url": "https://stopendataprod.blob.core.windows.net/datasets/medicaid-provider-spending/2026-02-09/dataset/medicaid-provider-spending.parquet",
+      "locator": "Keep HCPCS_CODE = T1020 for all seven years. Use TOTAL_PAID and the two provider fields.",
+      "sha256": "f646d426126638dd0177cb14a86bfe7d7e9ed6b081a3e1c270bfe5070fb3fb94"
+    }
+  ],
+  "fields": [
+    {
+      "key": "mirror_cents",
+      "label": "February mirror total",
+      "unit": "cents"
+    },
+    {
+      "key": "hhs_cents",
+      "label": "HHS snapshot total",
+      "unit": "cents"
+    },
+    {
+      "key": "delta_cents",
+      "label": "Total difference",
+      "unit": "cents"
+    },
+    {
+      "key": "missing_delta_cents",
+      "label": "Difference with billing ID missing",
+      "unit": "cents"
+    },
+    {
+      "key": "both_delta_cents",
+      "label": "Difference with both IDs present",
+      "unit": "cents"
+    },
+    {
+      "key": "billing_only_delta_cents",
+      "label": "Difference with billing ID only",
+      "unit": "cents"
+    }
+  ]
+}

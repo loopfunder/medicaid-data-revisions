@@ -1,0 +1,7 @@
+Medicaid Data Revisions
+Recreate federal Medicaid spending charts from the published tables. Compare two snapshots by procedure code to see how row counts and totals changed.
+
+Open https://loopfunder.github.io/medicaid-data-revisions/ for the source links and methods.
+Download release/records.json for full comparisons, release/records.csv for values and catalog.json for file hashes. Find canonical submissions under data/dNNN/data.json.
+The original comparisons are CC0-1.0. Code is Apache-2.0. Consult each publisher for terms on underlying sources.
+These comparisons describe published aggregates. They cannot establish whether an individual claim was valid.

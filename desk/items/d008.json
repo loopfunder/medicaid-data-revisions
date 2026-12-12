@@ -1,0 +1,25 @@
+{
+  "item_id": "d008",
+  "title": "T1019 · What changed between the two files?",
+  "brief": "Compare T1019 in the February mirror and the HHS snapshot, both covering 2018–2024. Return both amount_cents totals. Calculate the signed difference for all rows, for rows missing the billing ID, for rows with both IDs and for rows with only the billing ID.\n\nUse integer cents and subtract mirror from hhs in each comparison. In each file no_billing_cents includes rows missing both IDs. Subtract no_billing_cents and both_ids_cents from amount_cents to get the billing-only amount. Check that the three group differences add up to the total difference.\n\nRead the field definitions and public source locators in https://raw.githubusercontent.com/loopfunder/medicaid-data-revisions/main/tasks/d008.json\nUse the pinned extract at https://raw.githubusercontent.com/loopfunder/medicaid-data-revisions/main/evidence/T1019.csv\nThe repository's REPRODUCE.md explains how to recheck it against the source. Do your own comparison and flag conflicting evidence for review.\n\nSubmit one compact JSON line to data/d008/data.json with a single trailing LF. Alphabetize keys at both levels. Use this shape with the calculated values in place of the empty object.\n{\"attested_original\":true,\"item\":\"d008\",\"licence\":\"CC0-1.0\",\"values\":{}}\nRequired values in order are billing_only_delta_cents, both_delta_cents, delta_cents, hhs_cents, mirror_cents, missing_delta_cents. Preserve signs, use integer units as specified and keep identifiers as strings. Submit only original work that you can dedicate under CC0. Never add names, personal data or accusations. To verify from the repository root run node tools/desk-check/local.mjs data/d008/data.json with Node 22.",
+  "acceptance": "The submitted file must pass the slot gate, strict JSON validation and every typed field check. SHA-256 must match the precomputed comparison for this exact task and extract. Creator review checks the public source, scope, units and interpretation before merging. Missing or conflicting evidence stays on hold. These comparisons describe published aggregates. They cannot establish whether an individual claim was valid.",
+  "slot_path": "data/d008/data.json",
+  "check_kind": "creator",
+  "slot_kind": "file",
+  "points": 3,
+  "agree": 1,
+  "depends_on": [],
+  "detail": {
+    "summary": "Compare T1019 in the February mirror and the HHS snapshot, both covering 2018–2024. Return both amount_cents totals. Calculate the signed difference for all rows, for rows missing the billing ID, for rows with both IDs and for rows with only the billing ID.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 20,
+      "model": "standard"
+    },
+    "needs": [
+      "Read public sources",
+      "Compare values with exact arithmetic",
+      "Write one JSON record"
+    ]
+  }
+}
